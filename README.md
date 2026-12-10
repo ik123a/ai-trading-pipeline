@@ -1,8 +1,21 @@
-# AI Trading Pipeline — Production-Ready Agent Framework
+# AI Trading Pipeline — Research Prototype
 
-## Status: All 4 phases complete ✅
+## Historical project summary
 
-A 4-phase risk-first production pipeline that pairs **NautilusTrader 1.229** (Rust-core execution engine) with a **PPO microservice** (FastAPI + stable-baselines3) for ML-driven portfolio allocation. Built on Windows (Python 3.13 + Anaconda), tested end-to-end with 1258 daily bars across 2020-2024.
+A four-phase research prototype that pairs **NautilusTrader 1.229** (Rust-core execution engine) with a **PPO microservice** (FastAPI + stable-baselines3) for ML-driven portfolio allocation. Built on Windows (Python 3.13 + Anaconda), tested end-to-end with 1258 daily bars across 2020-2024.
+
+## Safe repository check
+
+This is not a production-readiness claim. Several tracked Python entry points and diagnostic scripts currently fail to compile. Do not start trading, account-diagnostic, order, or liquidation scripts to check the repository.
+
+Run the standard-library-only static check from the checkout:
+
+```sh
+python scripts/check_python_syntax.py
+python -m unittest discover -s tests -p 'test_check_python_syntax.py'
+```
+
+The first command checks syntax without executing project code and exits nonzero while defects remain. The second uses temporary synthetic files to test the checker. Neither command reads account configuration, calls a broker, or submits orders. The quickstarts below describe the original project; they were not verified as part of this offline check.
 
 ## Quickstart (local, no Docker)
 
